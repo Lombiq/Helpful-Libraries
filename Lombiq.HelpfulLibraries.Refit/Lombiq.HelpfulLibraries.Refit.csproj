@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <PackageReference Include="Refit.HttpClientFactory" Version="17.0.0" />
+    <PackageReference Include="Refit.HttpClientFactory.Reflection" Version="17.0.0" />
   </ItemGroup>
 
   <Import Condition="'$(NuGetBuild)' != 'true'" Project="../../../Utilities/Lombiq.MSBuild.Targets/Lombiq.MSBuild.Library.Sdk/Sdk/Import.targets" />
