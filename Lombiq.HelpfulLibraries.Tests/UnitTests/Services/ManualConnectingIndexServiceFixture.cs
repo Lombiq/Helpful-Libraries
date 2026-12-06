@@ -26,7 +26,7 @@ public sealed class ManualConnectingIndexServiceFixture : IDisposable
     private readonly IConfiguration _configuration;
 
     public IReadOnlyList<TestDocument> Documents { get; }
-    public IStore Store { get; set; }
+    public IStore? Store { get; set; }
 
     public ManualConnectingIndexServiceFixture()
     {
