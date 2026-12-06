@@ -62,7 +62,7 @@ public class TypedRouteTests
         route.ToString().ShouldBe(expected);
     }
 
-    private static ServiceProvider CreateServiceProvider(Action<ServiceCollection> configure = null)
+    private static ServiceProvider CreateServiceProvider(Action<ServiceCollection>? configure = null)
     {
         var services = new ServiceCollection();
 

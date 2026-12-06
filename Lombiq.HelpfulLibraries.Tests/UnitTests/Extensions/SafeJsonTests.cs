@@ -71,7 +71,7 @@ public class SafeJsonTests
         success["that"].ShouldBe("10");
     }
 
-    private static async Task<TestResults> SetupAsync(Action<AutoMockerController> setupController = null)
+    private static async Task<TestResults> SetupAsync(Action<AutoMockerController>? setupController = null)
     {
         var mocker = new AutoMocker();
 
