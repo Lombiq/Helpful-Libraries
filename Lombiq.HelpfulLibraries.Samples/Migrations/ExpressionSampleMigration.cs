@@ -69,14 +69,14 @@ public sealed class ExpressionSampleMigration : DataMigration
     {
         // This calls WithCommonUniqueIdLength to set the length to 26.
         [ContentItemIdColumn]
-        public string ContentItem { get; set; }
+        public string? ContentItem { get; set; }
 
         [UnlimitedLength]
-        public string SomeText { get; set; }
+        public string? SomeText { get; set; }
 
         // This is coming from DataAnnotations. We only use the length property.
         [MaxLength(length: 150)]
-        public string OtherText { get; set; }
+        public string? OtherText { get; set; }
 
         public int SomeNumber { get; set; }
     }
