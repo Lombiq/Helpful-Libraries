@@ -40,7 +40,7 @@ public class DataAnnotationValidatorTests
     [InlineData("StringLength", "123", "TestContentPart.StringLength.Text", "The field StringLength must be a string with a maximum length of 2.")]
     [InlineData("Required", null, "TestContentPart.Required.Text", "The Required field is required.")]
     [InlineData("Required", "  \n\t\n  ", "TestContentPart.Required.Text", "The Required field is required.")]
-    public static async Task ValidationShouldFail(string name, string text, string expectedKey, string expectedMessage)
+    public static async Task ValidationShouldFail(string name, string? text, string expectedKey, string expectedMessage)
     {
         var services = new ServiceCollection();
         services
