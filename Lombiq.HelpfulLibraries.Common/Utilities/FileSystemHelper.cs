@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
@@ -15,7 +16,7 @@ public static class FileSystemHelper
     /// </summary>
     public static string EnsureDirectoryExists(params string?[] pathComponents)
     {
-        var path = Path.Combine(pathComponents.OfType<string>().ToArray());
+        var path = Path.Combine(pathComponents.NotNull().ToArray());
         if (!Directory.Exists(path)) Directory.CreateDirectory(path);
         return path;
     }
