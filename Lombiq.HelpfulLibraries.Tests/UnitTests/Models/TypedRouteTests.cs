@@ -52,7 +52,7 @@ public class TypedRouteTests
     [InlineData("/content/1/?anotherValue=foo", null, "foo")]
     [InlineData("/content/1/this", "this", null)]
     [InlineData("/content/1/that?anotherValue=etc", "that", "etc")]
-    public void OptionalRouteSubstitutionShouldWork(string expected, string optionalArgument, string anotherValue)
+    public void OptionalRouteSubstitutionShouldWork(string expected, string? optionalArgument, string? anotherValue)
     {
         using var serviceProvider = CreateServiceProvider();
 
@@ -84,7 +84,7 @@ public class TypedRouteTests
 
     public static IEnumerable<TypedRouteShouldWorkCorrectlyInput> GenerateTypedRouteShouldWorkCorrectlyInputs()
     {
-        var noMoreArguments = Array.Empty<(string Name, object Value)>();
+        var noMoreArguments = Array.Empty<(string Name, object? Value)>();
         var noTenant = string.Empty;
         var someTenant = "SomeTenant";
 
@@ -168,12 +168,12 @@ public class TypedRouteTests
     public class TypedRouteShouldWorkCorrectlyInput(
         string expected,
         Expression<Action<RouteTestController>> actionExpression,
-        IEnumerable<(string Key, object Value)> additional,
+        IEnumerable<(string Key, object? Value)> additional,
         string tenantName)
     {
         public string Expected { get; set; } = expected;
         public Expression<Action<RouteTestController>> ActionExpression { get; set; } = actionExpression;
-        public IEnumerable<(string Key, object Value)> Additional { get; set; } = additional;
+        public IEnumerable<(string Key, object? Value)> Additional { get; set; } = additional;
         public string TenantName { get; set; } = tenantName;
     }
 }
