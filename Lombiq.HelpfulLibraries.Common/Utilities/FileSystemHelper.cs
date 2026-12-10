@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 
 namespace Lombiq.HelpfulLibraries.Common.Utilities;
 
@@ -12,9 +13,9 @@ public static class FileSystemHelper
     /// Returns a composed file system path from the <paramref name="pathComponents"/> and creates it as a directory if
     /// it doesn't exist.
     /// </summary>
-    public static string EnsureDirectoryExists(params string[] pathComponents)
+    public static string EnsureDirectoryExists(params string?[] pathComponents)
     {
-        var path = Path.Combine(pathComponents);
+        var path = Path.Combine(pathComponents.OfType<string>().ToArray());
         if (!Directory.Exists(path)) Directory.CreateDirectory(path);
         return path;
     }
