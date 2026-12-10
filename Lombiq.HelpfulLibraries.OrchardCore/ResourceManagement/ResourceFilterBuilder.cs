@@ -5,6 +5,7 @@ using OrchardCore.ContentManagement.Records;
 using OrchardCore.ResourceManagement;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -178,7 +179,7 @@ public class ResourceFilterBuilder
         });
     }
 
-    private static bool GetContentItemId(string displayType, HttpContext context, out string? contentItemId)
+    private static bool GetContentItemId(string displayType, HttpContext context, [NotNullWhen(true)] out string? contentItemId)
     {
         if (displayType == "Preview")
         {
@@ -207,7 +208,7 @@ public class ResourceFilterBuilder
             if (routeValues.GetMaybe("action") == displayType
                 && routeValues.TryGetValue("contentItemId", out contentItemId))
             {
-                return true;
+                return !string.IsNullOrEmpty(contentItemId);
             }
         }
 

@@ -75,10 +75,10 @@ public sealed class ManualConnectingIndexServiceFixture : IDisposable
             await using (var transaction = await connection.BeginTransactionAsync())
             {
                 var schemaBuilder = new SchemaBuilder(_configuration, transaction);
+                var testDocumentIndexQuery = await connection.QueryAsync<string>(
+                    $"SELECT name FROM sqlite_master WHERE type='table' AND name='{nameof(TestDocumentIndex)}';");
 
-                if ((await transaction.Connection.QueryAsync<string>(
-                        $"SELECT name FROM sqlite_master WHERE type='table' AND name='{nameof(TestDocumentIndex)}';"))
-                    .FirstOrDefault() != null)
+                if (testDocumentIndexQuery.FirstOrDefault() != null)
                 {
                     await schemaBuilder.DropTableAsync(nameof(TestDocumentIndex));
                 }
@@ -99,13 +99,11 @@ public sealed class ManualConnectingIndexServiceFixture : IDisposable
             new NullLogger<ManualConnectingIndexService<TestDocumentIndex>>());
         for (var i = 0; i < Documents.Count; i++)
         {
-            if (i == 3) continue;
+            if (i == 3 || Documents[i].Name?.ReplaceOrdinal(NamePrefix, string.Empty) is not { } number) continue;
 
             var index = new TestDocumentIndex
             {
-                Number = int.Parse(
-                    Documents[i].Name.Replace(NamePrefix, string.Empty, StringComparison.InvariantCulture),
-                    CultureInfo.InvariantCulture),
+                Number = int.Parse(number, CultureInfo.InvariantCulture),
             };
 
             await manualConnectingIndexService.AddAsync(index, session, i + 1);
