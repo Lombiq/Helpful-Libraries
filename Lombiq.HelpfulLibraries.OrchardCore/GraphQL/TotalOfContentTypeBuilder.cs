@@ -37,8 +37,7 @@ public class TotalOfContentTypeBuilder : IContentTypeBuilder
 
         builder.ResolveAsync(async context =>
         {
-            var session = context.RequestServices?.GetService<ISession>() ?? throw new InvalidOperationException(
-                $"Couldn't retrieve {nameof(ISession)} service from {nameof(context)} of \"{name}\".");
+            var session = context.RequestServices?.GetRequiredService<ISession>();
 
             return await session.QueryIndex<ContentItemIndex>(index =>
                 index.Published &&
