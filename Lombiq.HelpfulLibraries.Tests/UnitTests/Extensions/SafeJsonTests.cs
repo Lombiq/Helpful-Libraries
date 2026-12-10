@@ -30,7 +30,7 @@ public class SafeJsonTests
         var loggerProvider = (await SetupAsync()).LoggerProvider;
 
         var logger = loggerProvider
-            .CreateLogger(typeof(AutoMockerController).FullName)
+            .CreateLogger(typeof(AutoMockerController).FullName ?? nameof(AutoMockerController))
             .ShouldBeOfType<ListLogger>();
         logger.Logs.Count(log => log.LogLevel == LogLevel.Error).ShouldBe(2);
     }
@@ -41,10 +41,10 @@ public class SafeJsonTests
         var (_, failure, failureAsync, success) = await SetupAsync();
 
         failure["error"].ShouldBe(ExceptionText);
-        failure["data"].StartsWithOrdinal("System.InvalidOperationException:").ShouldBeTrue();
+        failure["data"].ShouldStartWith("System.InvalidOperationException:");
 
         failureAsync["error"].ShouldBe(ExceptionText);
-        failureAsync["data"].StartsWithOrdinal("System.InvalidOperationException:").ShouldBeTrue();
+        failureAsync["data"].ShouldStartWith("System.InvalidOperationException:");
 
         success["foo"].ShouldBe("bar");
         success["this"].ShouldBe(bool.TrueString);
@@ -107,20 +107,20 @@ public class SafeJsonTests
         return new(loggerProvider, failure, failureAsync, success);
     }
 
-    private static async Task<Dictionary<string, string>> SafeJsonToDictionaryAsync(
+    private static async Task<Dictionary<string, string?>> SafeJsonToDictionaryAsync(
         Controller controller,
         Func<Task<object>> factory)
     {
         var result = await controller.SafeJsonAsync(factory);
 
-        return JsonSerializer.Deserialize<Dictionary<string, object>>(
+        return JsonSerializer.Deserialize<Dictionary<string, object?>>(
             JsonSerializer.Serialize(result.Value, JsonSerializerOptions))!
-            .ToDictionary(pair => pair.Key, pair => pair.Value.ToString());
+            .ToDictionary(pair => pair.Key, pair => pair.Value?.ToString());
     }
 
     private sealed record TestResults(
         ListLoggerProvider LoggerProvider,
-        IDictionary<string, string> Failure,
-        IDictionary<string, string> FailureAsync,
-        IDictionary<string, string> Success);
+        IDictionary<string, string?> Failure,
+        IDictionary<string, string?> FailureAsync,
+        IDictionary<string, string?> Success);
 }
