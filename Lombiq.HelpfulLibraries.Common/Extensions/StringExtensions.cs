@@ -104,7 +104,7 @@ public static class StringExtensions
     /// </summary>
     [Obsolete("The string equals operator already uses ordinal string comparison.")]
     public static bool EqualsOrdinal(this string? text, string? value) =>
-        text?.Equals(value, StringComparison.Ordinal) == true;
+        throw new NotSupportedException();
 
     /// <summary>
     /// Use <c>string.Contains(string)</c> instead, since it already uses ordinal string comparison..
