@@ -99,10 +99,19 @@ public static class StringExtensions
         text != null && toFind != null && text.Contains(toFind, StringComparison.InvariantCultureIgnoreCase);
 
     /// <summary>
-    /// A shortcut for <c>string.Equals(string, StringComparison.Ordinal)</c>.
+    /// Use simple <see cref="string"/> equality check with <c>=</c> instead, since it already uses ordinal string
+    /// comparison.
     /// </summary>
+    [Obsolete("The string equals operator already uses ordinal string comparison.")]
     public static bool EqualsOrdinal(this string? text, string? value) =>
         text?.Equals(value, StringComparison.Ordinal) == true;
+
+    /// <summary>
+    /// Use <c>string.Contains(string)</c> instead, since it already uses ordinal string comparison..
+    /// </summary>
+    [Obsolete("The string.Contains(value) member method already uses ordinal string comparison.")]
+    public static bool ContainsOrdinal(this string text, string value) =>
+        throw new NotSupportedException();
 
     /// <summary>
     /// A shortcut for <c>string.Equals(string, StringComparison.OrdinalIgnoreCase)</c>.
@@ -159,10 +168,11 @@ public static class StringExtensions
         text.EndsWith(value, StringComparison.Ordinal);
 
     /// <summary>
-    /// A shortcut for <c>string.Replace(string, string, StringComparison.Ordinal)</c>.
+    /// Use <c>string.Replace(string, string) instead, since it already uses ordinal string comparison.</c>.
     /// </summary>
+    [Obsolete("The string.Replace(oldValue, newValue) member method already uses ordinal string comparison.")]
     public static string ReplaceOrdinal(this string text, string oldValue, string? newValue = "") =>
-        text.Replace(oldValue, newValue ?? string.Empty, StringComparison.Ordinal);
+        throw new NotSupportedException();
 
     /// <summary>
     /// A shortcut for <c>string.CompareOrdinal(string, string)</c> static method.
