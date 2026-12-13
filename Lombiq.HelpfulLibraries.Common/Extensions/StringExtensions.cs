@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -99,17 +100,16 @@ public static class StringExtensions
         text != null && toFind != null && text.Contains(toFind, StringComparison.InvariantCultureIgnoreCase);
 
     /// <summary>
-    /// Use simple <see cref="string"/> equality check with <c>=</c> instead, since it already uses ordinal string
-    /// comparison.
+    /// Use <see cref="string"/> equality with <c>==</c> instead, since it already uses ordinal comparison.
     /// </summary>
-    [Obsolete("The string equals operator already uses ordinal string comparison.")]
+    [Experimental("LHL0001", Message = "Use == instead. String equality already uses ordinal comparison.")]
     public static bool EqualsOrdinal(this string? text, string? value) =>
         throw new NotSupportedException();
 
     /// <summary>
-    /// Use <c>string.Contains(string)</c> instead, since it already uses ordinal string comparison..
+    /// Use <see cref="string.Contains(string)"/> instead, since it already uses ordinal comparison.
     /// </summary>
-    [Obsolete("The string.Contains(value) member method already uses ordinal string comparison.")]
+    [Experimental("LHL0001", Message = "Use string.Contains(string) instead. It already uses ordinal comparison.")]
     public static bool ContainsOrdinal(this string text, string value) =>
         throw new NotSupportedException();
 
@@ -168,9 +168,11 @@ public static class StringExtensions
         text.EndsWith(value, StringComparison.Ordinal);
 
     /// <summary>
-    /// Use <c>string.Replace(string, string) instead, since it already uses ordinal string comparison.</c>.
+    /// Use <see cref="string.Replace(string, string)"/> instead, since it already uses ordinal comparison.
     /// </summary>
-    [Obsolete("The string.Replace(oldValue, newValue) member method already uses ordinal string comparison.")]
+    [Experimental(
+        "LHL0001",
+        Message = "Use string.Replace(string, string) instead. It already uses ordinal comparison.")]
     public static string ReplaceOrdinal(this string text, string oldValue, string? newValue = "") =>
         throw new NotSupportedException();
 
