@@ -99,7 +99,7 @@ public sealed class ManualConnectingIndexServiceFixture : IDisposable
             new NullLogger<ManualConnectingIndexService<TestDocumentIndex>>());
         for (var i = 0; i < Documents.Count; i++)
         {
-            if (i == 3 || Documents[i].Name?.ReplaceOrdinal(NamePrefix, string.Empty) is not { } number) continue;
+            if (i == 3 || Documents[i].Name?.Replace(NamePrefix, string.Empty) is not { } number) continue;
 
             var index = new TestDocumentIndex
             {
