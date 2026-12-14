@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -99,10 +100,18 @@ public static class StringExtensions
         text != null && toFind != null && text.Contains(toFind, StringComparison.InvariantCultureIgnoreCase);
 
     /// <summary>
-    /// A shortcut for <c>string.Equals(string, StringComparison.Ordinal)</c>.
+    /// Use <see cref="string"/> equality with <c>==</c> instead, since it already uses ordinal comparison.
     /// </summary>
+    [Experimental("LHL0001", Message = "Use == instead. String equality already uses ordinal comparison.")]
     public static bool EqualsOrdinal(this string? text, string? value) =>
-        text?.Equals(value, StringComparison.Ordinal) == true;
+        throw new NotSupportedException();
+
+    /// <summary>
+    /// Use <see cref="string.Contains(string)"/> instead, since it already uses ordinal comparison.
+    /// </summary>
+    [Experimental("LHL0001", Message = "Use string.Contains(string) instead. It already uses ordinal comparison.")]
+    public static bool ContainsOrdinal(this string text, string value) =>
+        throw new NotSupportedException();
 
     /// <summary>
     /// A shortcut for <c>string.Equals(string, StringComparison.OrdinalIgnoreCase)</c>.
@@ -159,10 +168,13 @@ public static class StringExtensions
         text.EndsWith(value, StringComparison.Ordinal);
 
     /// <summary>
-    /// A shortcut for <c>string.Replace(string, string, StringComparison.Ordinal)</c>.
+    /// Use <see cref="string.Replace(string, string)"/> instead, since it already uses ordinal comparison.
     /// </summary>
+    [Experimental(
+        "LHL0001",
+        Message = "Use string.Replace(string, string) instead. It already uses ordinal comparison.")]
     public static string ReplaceOrdinal(this string text, string oldValue, string? newValue = "") =>
-        text.Replace(oldValue, newValue ?? string.Empty, StringComparison.Ordinal);
+        throw new NotSupportedException();
 
     /// <summary>
     /// A shortcut for <c>string.CompareOrdinal(string, string)</c> static method.
