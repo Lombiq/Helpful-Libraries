@@ -1,5 +1,6 @@
 # Lombiq Helpful Libraries - Common Libraries - Utilities
 
+- `ConversionHelpers`: Helper methods for converting or parsing values (unless it falls into a different category such as `JsonHelpers` below for JSON). 
 - `CultureHelpers`: A static helper class with utility functions for retrieving available countries and languages.
 - `ExceptionHelpers`: Using these helpers, arguments can be tested without writing `if` statements.
 - `FileSystemHelper`: Some shortcuts for file system operations.
