@@ -68,7 +68,7 @@ public static class NumberExtensions
     /// Returns the result if the <paramref name="number"/> can be parsed to <see cref="int"/>. Returns -1 if the parse
     /// failed.
     /// </summary>
-    public static int ToTechnicalInt(this string number) =>
+    public static int ToTechnicalInt(this string? number) =>
         int.TryParse(number, NumberStyles.Any, CultureInfo.InvariantCulture, out var result) ? result : -1;
 
     /// <summary>

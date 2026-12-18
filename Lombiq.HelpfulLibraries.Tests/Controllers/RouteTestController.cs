@@ -24,7 +24,7 @@ public sealed class RouteTestController : Controller
     public IActionResult RouteSubstitution(int id) => ModelState.IsValid ? Content(string.Empty) : BadRequest(ModelState);
 
     [Route("content/{id}/{selector?}")]
-    public IActionResult RouteSubstitutionOptional(int id, string selector, string anotherValue) =>
+    public IActionResult RouteSubstitutionOptional(int id, string? selector, string? anotherValue) =>
         ModelState.IsValid ? Content(string.Empty) : BadRequest(ModelState);
 
     public IActionResult Arguments(int number, double fraction, DateTime dateTime, string text) =>

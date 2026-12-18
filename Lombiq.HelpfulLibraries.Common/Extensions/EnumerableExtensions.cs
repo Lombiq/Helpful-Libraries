@@ -488,4 +488,11 @@ public static class EnumerableExtensions
 
         return result;
     }
+
+    /// <summary>
+    /// Filters out <see langword="null"/> elements from the <paramref name="source"/> and returns the rest as a
+    /// non-nullable collection.
+    /// </summary>
+    public static IEnumerable<T> NotNull<T>(this IEnumerable<T?> source) =>
+        source.OfType<T>();
 }
