@@ -1,6 +1,10 @@
+using Lombiq.HelpfulLibraries.OrchardCore.DependencyInjection;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace System;
@@ -24,4 +28,14 @@ public static class ServiceProviderExtensions
         Func<ShellScope, Task<T>> asyncFunc,
         string scopeName = ShellSettings.DefaultShellName) =>
         serviceProvider.GetRequiredService<IShellHost>().GetWithShellScopeAsync(asyncFunc, scopeName);
+
+    /// <summary>
+    /// Returns either the first registered <see cref="INotifier"/> implementation or a <see cref="NullNotifier"/>.
+    /// </summary>
+    public static INotifier GetNotifier(this IServiceProvider serviceProvider) =>
+        serviceProvider.GetService<INotifier>() ?? new NullNotifier();
+
+    /// <inheritdoc cref="GetNotifier(IServiceProvider)" />
+    public static INotifier GetNotifier(this IHttpContextAccessor hca) =>
+        hca.GetService<INotifier>() ?? new NullNotifier();
 }
