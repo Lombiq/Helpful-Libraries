@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 namespace System;
@@ -62,6 +63,7 @@ public static class NumberExtensions
     /// Returns culture-invariant <see cref="string"/> created from the specified <see cref="IConvertible"/>.
     /// </summary>
     /// <param name="number">The number to stringify.</param>
+    [return: NotNullIfNotNull(nameof(number))]
     public static string? ToTechnicalString(this IConvertible? number) => number?.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>
