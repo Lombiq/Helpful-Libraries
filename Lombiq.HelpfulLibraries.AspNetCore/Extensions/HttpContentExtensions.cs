@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.DependencyInjection;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Net.Http.Headers;
@@ -62,4 +64,11 @@ public static class HttpContentExtensions
 
         form.AddFile(name, Path.GetFileName(path), mediaType, File.ReadAllBytes(path));
     }
+
+    /// <summary>
+    /// Tries to resolve the provided service, if the <see cref="HttpContext"/> exists and the service is registered.
+    /// </summary>
+    public static T? GetService<T>(this IHttpContextAccessor hca)
+        where T : class =>
+        hca.HttpContext?.RequestServices.GetService<T>();
 }

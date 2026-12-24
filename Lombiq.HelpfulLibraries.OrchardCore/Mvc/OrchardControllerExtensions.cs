@@ -81,9 +81,9 @@ public static class OrchardControllerExtensions
                 {
                     error = context
                         .RequestServices
-                        .GetService<IStringLocalizerFactory>()?
+                        .GetRequiredService<IStringLocalizerFactory>()
                         .Create(controller.GetType())["An error has occurred while trying to process your request."]
-                        .Value ?? "An error has occurred while trying to process your request.",
+                        .Value,
                 });
         }
     }

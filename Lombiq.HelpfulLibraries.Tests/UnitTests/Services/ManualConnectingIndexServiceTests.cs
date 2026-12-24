@@ -28,7 +28,8 @@ public class ManualConnectingIndexServiceTests : IClassFixture<ManualConnectingI
 
         IDictionary<string, TestDocument> documents =
             (await session.Query<TestDocument, TestDocumentIndex>().ListAsync(TestContext.Current.CancellationToken))
-            .ToDictionary(document => document.Name);
+            .Where(document => document.Name != null)
+            .ToDictionary(document => document.Name!);
 
         foreach (var index in indices)
         {

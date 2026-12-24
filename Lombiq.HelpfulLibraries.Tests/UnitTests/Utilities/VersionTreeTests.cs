@@ -52,7 +52,7 @@ public class VersionTreeTests
         ShouldMatchJson(tree[new Version(1, 4)], expectedSubtree);
     }
 
-    private static void ShouldMatchJson(VersionTree tree, string expectedJson)
+    private static void ShouldMatchJson(VersionTree? tree, string expectedJson)
     {
         var actualJson = JsonSerializer.Serialize(tree, _indentedJsonOption);
         (string.Join(string.Empty, actualJson.Split()) == string.Join(string.Empty, expectedJson.Split()))

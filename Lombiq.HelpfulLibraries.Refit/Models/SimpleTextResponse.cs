@@ -1,6 +1,7 @@
 ﻿using Refit;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net;
 
@@ -61,6 +62,7 @@ public class SimpleTextResponse
     /// Creates a new instance of <see cref="SimpleTextResponse"/> from <paramref name="response"/> and then disposes
     /// the input.
     /// </summary>
+    [return: NotNullIfNotNull(nameof(response))]
     public static SimpleTextResponse? ConvertAndDisposeApiResponse(ApiResponse<string>? response)
     {
         if (response == null) return null;

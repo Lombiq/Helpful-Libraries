@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 namespace Lombiq.HelpfulLibraries.AspNetCore.Mvc;
@@ -31,5 +32,6 @@ public record HttpRequestInfo(
 
     public string ToJson() => JsonSerializer.Serialize(this);
 
+    [return: NotNullIfNotNull(nameof(request))]
     public static string? ToJson(HttpRequest? request) => request == null ? null : new HttpRequestInfo(request).ToJson();
 }

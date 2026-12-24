@@ -17,7 +17,8 @@ public class HelpfulLibrariesNavigationProvider : MainMenuNavigationProviderBase
 
     protected override void Build(NavigationBuilder builder)
     {
-        var context = _hca.HttpContext;
+        if (_hca.HttpContext is not { } context) return;
+
         builder
             .Add(T["Helpful Libraries"], builder => builder
                 .AddLabel(T["LINQ to DB"])

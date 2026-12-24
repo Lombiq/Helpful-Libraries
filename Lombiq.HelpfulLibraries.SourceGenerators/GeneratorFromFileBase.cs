@@ -131,7 +131,8 @@ partial class {className}
         var attributesData = classDeclarationSyntax.AttributeLists
             .SelectMany(list => list.Attributes)
             .Select(attributeSyntax => GetAttributeArguments(context, attributeSyntax, fullName))
-            .OfType<Dictionary<string, string>>().ToList();
+            .OfType<Dictionary<string, string>>()
+            .ToList();
 
         return (classDeclarationSyntax, attributesData.Count > 0, attributesData);
     }

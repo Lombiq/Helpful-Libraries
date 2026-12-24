@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Net.Mail;
 
 namespace Lombiq.HelpfulLibraries.Common.Validation;
@@ -14,7 +15,7 @@ public static class EmailValidationHelpers
     /// <returns>
     /// <see langword="true"/> if the given string is a valid email address, <see langword="false"/> otherwise.
     /// </returns>
-    public static bool IsValidEmailAddress(string? email)
+    public static bool IsValidEmailAddress([NotNullWhen(true)] string? email)
     {
         if (string.IsNullOrWhiteSpace(email)) return false;
 

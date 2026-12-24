@@ -10,6 +10,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
+using Xunit.Internal;
 
 namespace Lombiq.HelpfulLibraries.Samples.Tests.UI.Extensions;
 
@@ -30,7 +31,7 @@ public static class TestCaseUITestContextExtensions
     {
         var simpleQueryUrl = context.GetAbsoluteUrlOfAction<LinqToDbSamplesController>(controller => controller.SimpleQuery());
         var simpleQueryOutput = await client.GetStringAsync(simpleQueryUrl, context.Configuration.TestCancellationToken);
-        var simpleQueryParsed = JsonSerializer.Deserialize<IList<Dictionary<string, object>>>(simpleQueryOutput);
+        var simpleQueryParsed = JsonSerializer.Deserialize<IList<Dictionary<string, object>>>(simpleQueryOutput) ?? [];
 
 #pragma warning disable IDE0055 // Needed for inline comments.
         // Cleanup received data.
@@ -40,7 +41,7 @@ public static class TestCaseUITestContextExtensions
                 // guaranteed to be consistent on different setups, and they are not relevant for this query.
                 .Where(pair => pair.Key is not "id" and not "documentId")
                 // The order of these properties is not guaranteed either, so sorting them here makes it more reliable.
-                .OrderBy(pair => pair.Key)
+                .OrderBy(pair => pair.Key, StringComparer.Ordinal)
                 .ToDictionary(pair => pair.Key, pair => pair.Value))
             .ToList();
 #pragma warning restore IDE0055
@@ -78,7 +79,7 @@ public static class TestCaseUITestContextExtensions
             .Parse(json)
             .ShouldBeOfType<JsonArray>($"SimpleQuery output is not a JSON array. JSON:{Environment.NewLine}{json}");
 
-        foreach (var item in jsonArray)
+        foreach (var item in jsonArray.WhereNotNull())
         {
             item["contentItemId"] = string.Empty;
             item["containedContentItemId"] = string.Empty;
