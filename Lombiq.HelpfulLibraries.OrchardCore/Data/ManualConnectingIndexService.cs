@@ -51,7 +51,7 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
     [SuppressMessage(
         "Security",
         "S2077:SQL queries should not be dynamically formatted",
-        Justification = "Identifiers are dialect-quoted, the document ID is a dialect-formatted long, and item values are bound.")]
+        Justification = "Only dialect-quoted identifiers are interpolated; values are bound.")]
     public Task AddAsync(T item, ISession session, long? setDocumentId = null) =>
         RunTransactionAsync(session, async (connection, transaction, dialect, name) =>
         {
@@ -59,13 +59,15 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
             _columns ??= string.Join(", ", _properties.Keys.Select(dialect.QuoteForColumnName));
 
             var documentId = setDocumentId ?? (item as IIndex).GetAddedDocuments().Single().Id;
-            var sql = $"INSERT INTO {name} ({_documentIdKey}, {_columns}) VALUES ({dialect.GetSqlValue(documentId)}, {_keys});";
+            var sql = $"INSERT INTO {name} ({_documentIdKey}, {_columns}) VALUES (@DocumentId, {_keys});";
+            var parameters = new DynamicParameters(item);
+            parameters.Add("DocumentId", documentId);
 
             if (connection == null) return -1;
 
             try
             {
-                return await connection.ExecuteAsync(sql, item, transaction);
+                return await connection.ExecuteAsync(sql, parameters, transaction);
             }
             catch
             {
