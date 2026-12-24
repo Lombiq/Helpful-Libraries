@@ -1,7 +1,6 @@
 using Lombiq.HelpfulLibraries.Attributes;
 using Microsoft.CodeAnalysis;
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Text.Json;
@@ -46,10 +45,9 @@ public class LibManResourceVersionGenerator : GeneratorFromFileBase
             : (Name: SanitizeToApproximatePascalCase(library!.Substring(0, index)), Value: library.Substring(index + 1));
     }
 
-    [SuppressMessage("Security", "MA0009:Add regex evaluation timeout", Justification = "Not applicable here.")]
     private static string SanitizeToApproximatePascalCase(string text)
     {
-        var words = Regex.Replace(text, "[^a-zA-Z0-9]+", " ").Trim();
+        var words = Regex.Replace(text, "[^a-zA-Z0-9]+", " ", RegexOptions.None, TimeSpan.FromSeconds(1)).Trim();
 
         return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(words).Replace(" ", string.Empty);
     }

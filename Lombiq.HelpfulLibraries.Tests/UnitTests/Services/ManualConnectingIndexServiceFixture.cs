@@ -44,7 +44,7 @@ public sealed class ManualConnectingIndexServiceFixture : IDisposable
     {
         if (Store == null) await CreateDatabaseAsync();
 
-        await using var session = Store!.CreateSession();
+        await using var session = Store.CreateSession();
         await action(session);
         await session.FlushAsync(Xunit.TestContext.Current.CancellationToken);
     }

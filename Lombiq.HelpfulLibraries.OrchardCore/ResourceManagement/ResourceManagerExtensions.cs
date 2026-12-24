@@ -153,7 +153,8 @@ public static class ResourceManagerExtensions
                 lookup => lookup.Key,
                 lookup => lookup
                     .OrderByDescending(item => Version.TryParse(item.Version, out var version)
-                        ? version : new Version(0, 0, 0, 0))
+                        ? version
+                        : new Version(0, 0, 0, 0))
                     .ThenByDescending(item => item.Version)
                     .FirstOrDefault()!
                     .GetResourceUrl(

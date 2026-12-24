@@ -98,6 +98,10 @@ public static class SessionExtensions
     /// <param name="documentId">ID of the <see cref="Document"/> in the Document table.</param>
     /// <param name="entity">Object that needs to be serialized to the Content field of the Document table.</param>
     /// <returns><see langword="true"/> if the query updated an existing <see cref="Document"/> successfully.</returns>
+    [SuppressMessage(
+        "Security",
+        "S2077:SQL queries should not be dynamically formatted",
+        Justification = "Only dialect-quoted identifiers are interpolated; values are bound.")]
     public static async Task<bool> UpdateDocumentDirectlyAsync(this ISession session, int documentId, object entity)
     {
         var transaction = await session.BeginTransactionAsync();

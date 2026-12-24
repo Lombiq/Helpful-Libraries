@@ -1,4 +1,5 @@
 using OrchardCore.ContentManagement;
+using System;
 using System.Threading.Tasks;
 using YesSql;
 using YesSql.Indexes;
@@ -40,9 +41,10 @@ public interface IManualConnectingIndexService<in T>
     /// Removes one or more existing indices using a standard SQL query where the given column has the given <paramref
     /// name="value"/>.
     /// </summary>
-    /// <param name="columnName">The name of the column (i.e. the property name) to check.</param>
+    /// <param name="columnName">The exact name of an index property, or the built-in Id or DocumentId column.</param>
     /// <param name="value">The value to select for.</param>
     /// <param name="session">If not null, its connection and transaction is used instead of creating a new one.</param>
+    /// <exception cref="ArgumentException">The column name does not match an index property or a built-in column.</exception>
     Task RemoveAsync(string columnName, object? value, ISession session);
 }
 

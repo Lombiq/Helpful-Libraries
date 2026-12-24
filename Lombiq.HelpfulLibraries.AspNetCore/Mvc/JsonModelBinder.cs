@@ -27,10 +27,9 @@ public class JsonModelBinder : IModelBinder
 
         try
         {
-            var parsed = value is null ? null : JsonSerializer.Deserialize(
-                value,
-                bindingContext.ModelType,
-                DeSerializeOptions);
+            var parsed = value is null
+                ? null
+                : JsonSerializer.Deserialize(value, bindingContext.ModelType, DeSerializeOptions);
 
             if (parsed is null)
             {
