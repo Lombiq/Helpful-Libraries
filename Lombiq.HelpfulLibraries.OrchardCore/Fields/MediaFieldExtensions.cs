@@ -30,12 +30,12 @@ public static class MediaFieldExtensions
         this MediaField mediaField,
         string format) =>
         mediaField.Paths is { Length: > 0 } paths
-        ? Enumerable.Range(0, paths.Length)
-            .Select(i => (Path: paths[i], Text: mediaField.MediaTexts.ElementAtOrDefault(i)))
-            .Select((path, text) => (
-                Path: path,
-                Text: string.IsNullOrWhiteSpace(text)
-                    ? string.Format(CultureInfo.InvariantCulture, format, text, Path.GetFileName(text))
-                    : text))
-        : [];
+            ? Enumerable.Range(0, paths.Length)
+                .Select(i => (Path: paths[i], Text: mediaField.MediaTexts.ElementAtOrDefault(i)))
+                .Select((path, text) => (
+                    Path: path,
+                    Text: string.IsNullOrWhiteSpace(text)
+                        ? string.Format(CultureInfo.InvariantCulture, format, text, Path.GetFileName(text))
+                        : text))
+            : [];
 }

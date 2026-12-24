@@ -114,7 +114,7 @@ public class SafeJsonTests
         var result = await controller.SafeJsonAsync(factory);
 
         return JsonSerializer.Deserialize<Dictionary<string, object>>(
-            JsonSerializer.Serialize(result.Value, JsonSerializerOptions))!
+            JsonSerializer.Serialize(result.Value, JsonSerializerOptions))
             .ToDictionary(pair => pair.Key, pair => pair.Value.ToString());
     }
 

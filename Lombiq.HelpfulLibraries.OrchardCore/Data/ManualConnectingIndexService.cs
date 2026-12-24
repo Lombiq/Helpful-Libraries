@@ -48,6 +48,10 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
         "S6667:Logging in a catch clause should pass the caught exception as a parameter.",
         Justification = "Resolving S6667 results in S2139." +
         "Solution for S2139 requires exception handling in the catch block which in this case is only used for logging.")]
+    [SuppressMessage(
+        "Security",
+        "S2077:SQL queries should not be dynamically formatted",
+        Justification = "Identifiers are dialect-quoted, the document ID is a dialect-formatted long, and item values are bound.")]
     public Task AddAsync(T item, ISession session, long? setDocumentId = null) =>
         RunTransactionAsync(session, async (connection, transaction, dialect, name) =>
         {
@@ -73,12 +77,24 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
             }
         });
 
-    public Task RemoveAsync(string columnName, object? value, ISession session) =>
-        RunTransactionAsync(session, (connection, transaction, dialect, name) =>
-        connection?.ExecuteAsync(
-            $"DELETE FROM {name} WHERE {dialect.QuoteForColumnName(columnName)} = @value",
-            new { value },
-            transaction) ?? Task.FromResult(-1));
+    [SuppressMessage(
+        "Security",
+        "S2077:SQL queries should not be dynamically formatted",
+        Justification = "Only dialect-quoted index identifiers are interpolated; the value is bound.")]
+    public Task RemoveAsync(string columnName, object? value, ISession session)
+    {
+        ArgumentNullException.ThrowIfNull(columnName);
+        if (columnName is not (nameof(MapIndex.Id) or "DocumentId") && !_properties.ContainsKey(columnName))
+        {
+            throw new ArgumentException("The column must correspond to an index property, Id, or DocumentId.", nameof(columnName));
+        }
+
+        return RunTransactionAsync(session, (connection, transaction, dialect, name) =>
+            connection?.ExecuteAsync(
+                $"DELETE FROM {name} WHERE {dialect.QuoteForColumnName(columnName)} = @value",
+                new { value },
+                transaction) ?? Task.FromResult(-1));
+    }
 
     private async Task<TOut> RunTransactionAsync<TOut>(
         ISession? session,

@@ -1,10 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace Lombiq.HelpfulLibraries.Samples.Controllers;
 
+[SuppressMessage(
+    "Security",
+    "S4502:CSRF protections should not be disabled",
+    Justification = "The sample POST actions only demonstrate JSON responses and do not read user data or change state.")]
 public sealed class ErrorController : Controller
 {
     // A front-end page to demonstrate error handling on JSON-returning REST API requests.

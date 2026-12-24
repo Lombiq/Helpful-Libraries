@@ -20,9 +20,9 @@ public record HttpRequestInfo(
             request.GetDisplayUrl(),
             request.ContentType,
             request.Headers,
-            request.HasFormContentType ?
-                request.Form.ToDictionaryIgnoreCase(pair => pair.Key, pair => pair.Value.ToString()) :
-                new Dictionary<string, string>(),
+            request.HasFormContentType
+                ? request.Form.ToDictionaryIgnoreCase(pair => pair.Key, pair => pair.Value.ToString())
+                : new Dictionary<string, string>(),
             request.Cookies)
     {
     }
