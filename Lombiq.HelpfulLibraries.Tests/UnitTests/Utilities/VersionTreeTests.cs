@@ -34,8 +34,8 @@ public class VersionTreeTests
         var tree = VersionTree.Create(_versions);
         var expectedRevision = new Version(1, 4, 1, 1);
 
-        tree[1]![4]![1]![1]!.Versions.ShouldBe([expectedRevision]);
-        tree[expectedRevision]!.Versions.ShouldBe([expectedRevision]);
+        tree[1][4][1][1].Versions.ShouldBe([expectedRevision]);
+        tree[expectedRevision].Versions.ShouldBe([expectedRevision]);
     }
 
     [Fact]
@@ -45,10 +45,10 @@ public class VersionTreeTests
         var expectedSubtree = File.ReadAllText("VersionTreeTests.Subtree.json");
 
         // Verify full subtree structure.
-        ShouldMatchJson(tree[1]![4], expectedSubtree);
+        ShouldMatchJson(tree[1][4], expectedSubtree);
 
         // Verify that indexing -1 results in the same.
-        ShouldMatchJson(tree[1]![4]![-1]![-1], expectedSubtree);
+        ShouldMatchJson(tree[1][4][-1][-1], expectedSubtree);
         ShouldMatchJson(tree[new Version(1, 4)], expectedSubtree);
     }
 

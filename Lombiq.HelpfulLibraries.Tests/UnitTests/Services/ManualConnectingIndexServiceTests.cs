@@ -1,4 +1,8 @@
+using Lombiq.HelpfulLibraries.OrchardCore.Data;
 using Lombiq.HelpfulLibraries.Tests.Models;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using OrchardCore.Data;
 using Shouldly;
 using System;
 using System.Collections.Generic;
@@ -19,6 +23,18 @@ public class ManualConnectingIndexServiceTests : IClassFixture<ManualConnectingI
     private readonly ManualConnectingIndexServiceFixture _fixture;
 
     public ManualConnectingIndexServiceTests(ManualConnectingIndexServiceFixture fixture) => _fixture = fixture;
+
+    [Fact]
+    public Task RemoveAsyncRejectsUnknownColumnNames()
+    {
+        var service = new ManualConnectingIndexService<TestDocumentIndex>(
+            Mock.Of<IDbConnectionAccessor>(),
+            NullLogger<ManualConnectingIndexService<TestDocumentIndex>>.Instance);
+
+        return Assert.ThrowsAsync<ArgumentException>(
+            "columnName",
+            () => service.RemoveAsync("UnknownColumn", value: 1, session: null));
+    }
 
     [Fact]
     public Task IndicesShouldHaveMatchingDocuments() => _fixture.SessionAsync(async session =>

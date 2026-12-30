@@ -200,10 +200,12 @@ public static class QueryExtensions
         var page = pageNumber ?? 0;
         if (page <= 0)
         {
-            page = httpContext.Request.Query.TryGetValue("pagenum", out var pageNumberString) &&
-                   int.TryParse(pageNumberString, CultureInfo.InvariantCulture, out var pageNumberInt)
-                ? pageNumberInt
-                : 1;
+            page = 1;
+            if (httpContext.Request.Query.TryGetValue("pagenum", out var pageNumberString) &&
+                int.TryParse(pageNumberString, CultureInfo.InvariantCulture, out var pageNumberInt))
+            {
+                page = pageNumberInt;
+            }
         }
 
         var provider = httpContext.RequestServices;

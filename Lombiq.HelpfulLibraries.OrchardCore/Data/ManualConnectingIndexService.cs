@@ -48,6 +48,10 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
         "S6667:Logging in a catch clause should pass the caught exception as a parameter.",
         Justification = "Resolving S6667 results in S2139." +
         "Solution for S2139 requires exception handling in the catch block which in this case is only used for logging.")]
+    [SuppressMessage(
+        "Security",
+        "S2077:SQL queries should not be dynamically formatted",
+        Justification = "Only dialect-quoted identifiers are interpolated; values are bound.")]
     public Task AddAsync(T item, ISession session, long? setDocumentId = null) =>
         RunTransactionAsync(session, async (connection, transaction, dialect, name) =>
         {
@@ -55,13 +59,15 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
             _columns ??= string.Join(", ", _properties.Keys.Select(dialect.QuoteForColumnName));
 
             var documentId = setDocumentId ?? (item as IIndex).GetAddedDocuments().Single().Id;
-            var sql = $"INSERT INTO {name} ({_documentIdKey}, {_columns}) VALUES ({dialect.GetSqlValue(documentId)}, {_keys});";
+            var sql = $"INSERT INTO {name} ({_documentIdKey}, {_columns}) VALUES (@DocumentId, {_keys});";
+            var parameters = new DynamicParameters(item);
+            parameters.Add("DocumentId", documentId);
 
             if (connection == null) return -1;
 
             try
             {
-                return await connection.ExecuteAsync(sql, item, transaction);
+                return await connection.ExecuteAsync(sql, parameters, transaction);
             }
             catch
             {
@@ -73,12 +79,24 @@ public class ManualConnectingIndexService<T> : IManualConnectingIndexService<T>
             }
         });
 
-    public Task RemoveAsync(string columnName, object? value, ISession session) =>
-        RunTransactionAsync(session, (connection, transaction, dialect, name) =>
-        connection?.ExecuteAsync(
-            $"DELETE FROM {name} WHERE {dialect.QuoteForColumnName(columnName)} = @value",
-            new { value },
-            transaction) ?? Task.FromResult(-1));
+    [SuppressMessage(
+        "Security",
+        "S2077:SQL queries should not be dynamically formatted",
+        Justification = "Only dialect-quoted index identifiers are interpolated; the value is bound.")]
+    public Task RemoveAsync(string columnName, object? value, ISession session)
+    {
+        ArgumentNullException.ThrowIfNull(columnName);
+        if (columnName is not (nameof(MapIndex.Id) or "DocumentId") && !_properties.ContainsKey(columnName))
+        {
+            throw new ArgumentException("The column must correspond to an index property, Id, or DocumentId.", nameof(columnName));
+        }
+
+        return RunTransactionAsync(session, (connection, transaction, dialect, name) =>
+            connection?.ExecuteAsync(
+                $"DELETE FROM {name} WHERE {dialect.QuoteForColumnName(columnName)} = @value",
+                new { value },
+                transaction) ?? Task.FromResult(-1));
+    }
 
     private async Task<TOut> RunTransactionAsync<TOut>(
         ISession? session,

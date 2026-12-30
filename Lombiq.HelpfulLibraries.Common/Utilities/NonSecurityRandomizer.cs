@@ -17,6 +17,10 @@ namespace Lombiq.HelpfulLibraries.Common.Utilities;
     "Security",
     "SCS0005:Weak random number generator.",
     Justification = "The name makes it explicit that it's not a security concern.")]
+[SuppressMessage(
+    "Security",
+    "S2245:Pseudorandom number generators (PRNGs) should not be used in security contexts",
+    Justification = "The name makes it explicit that it's not a security concern.")]
 public class NonSecurityRandomizer
 {
     private readonly Random _random;
