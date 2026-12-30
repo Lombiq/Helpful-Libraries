@@ -24,8 +24,8 @@ public sealed class LinqToDbSamplesController : Controller
     // /Lombiq.HelpfulLibraries.Samples/LinqToDbSamples/SimpleQuery
     public async Task<IActionResult> SimpleQuery()
     {
-        var result = await _session.LinqQueryAsync(
-            accessor => accessor
+        var result = await _session.LinqQueryAsync(async accessor =>
+            await accessor
                 .GetTable<AutoroutePartIndex>()
                 .Where(index => index.Path.Contains('a', StringComparison.OrdinalIgnoreCase))
                 .OrderByDescending(index => index.Path)
@@ -41,7 +41,7 @@ public sealed class LinqToDbSamplesController : Controller
         // This will fetch all items under the "blog/" path. If you used the Blog recipe then these will be all blog
         // posts.
         var result = await _session.LinqQueryAsync(
-            accessor =>
+            async accessor => await
                 (from contentItemIndex in accessor.GetTable<ContentItemIndex>()
                  join autoroutePartIndex in accessor.GetTable<AutoroutePartIndex>()
                  on contentItemIndex.ContentItemId equals autoroutePartIndex.ContentItemId
@@ -52,7 +52,7 @@ public sealed class LinqToDbSamplesController : Controller
         return Ok(result);
     }
 
-    // CRUD operations. Or rather, it's CUD but you've seen enough read operations above. Open this from under
+    // CRUD operations. Or rather, it's CUD, but you've seen enough read operations above. Open this from under
     // /Lombiq.HelpfulLibraries.Samples/LinqToDbSamples/Crud
     public async Task<IActionResult> Crud()
     {

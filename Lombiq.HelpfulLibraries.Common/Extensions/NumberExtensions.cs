@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 namespace System;
@@ -62,13 +63,14 @@ public static class NumberExtensions
     /// Returns culture-invariant <see cref="string"/> created from the specified <see cref="IConvertible"/>.
     /// </summary>
     /// <param name="number">The number to stringify.</param>
+    [return: NotNullIfNotNull(nameof(number))]
     public static string? ToTechnicalString(this IConvertible? number) => number?.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>
     /// Returns the result if the <paramref name="number"/> can be parsed to <see cref="int"/>. Returns -1 if the parse
     /// failed.
     /// </summary>
-    public static int ToTechnicalInt(this string number) =>
+    public static int ToTechnicalInt(this string? number) =>
         int.TryParse(number, NumberStyles.Any, CultureInfo.InvariantCulture, out var result) ? result : -1;
 
     /// <summary>

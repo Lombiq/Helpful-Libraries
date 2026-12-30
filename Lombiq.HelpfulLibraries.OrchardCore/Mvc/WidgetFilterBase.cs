@@ -47,7 +47,7 @@ public abstract class WidgetFilterBase<TViewModel> : IAsyncResultFilter
     /// dependency injection.
     /// </summary>
     protected WidgetFilterBase(
-        Permission requiredPermission,
+        Permission? requiredPermission,
         IAuthorizationService authorizationService,
         ILayoutAccessor layoutAccessor,
         IShapeFactory shapeFactory)
@@ -61,10 +61,10 @@ public abstract class WidgetFilterBase<TViewModel> : IAsyncResultFilter
     /// <summary>
     /// Returns the object used as the view-model and passed to the widget shape.
     /// </summary>
-    protected virtual Task<TViewModel> GetViewModelAsync() =>
+    protected virtual Task<TViewModel?> GetViewModelAsync() =>
         throw new NotSupportedException($"Please override either overloads of \"{nameof(GetViewModelAsync)}\"!");
 
-    protected virtual Task<TViewModel> GetViewModelAsync(ResultExecutingContext context) =>
+    protected virtual Task<TViewModel?> GetViewModelAsync(ResultExecutingContext context) =>
         GetViewModelAsync();
 
     public async Task OnResultExecutionAsync(ResultExecutingContext? context, ResultExecutionDelegate next)

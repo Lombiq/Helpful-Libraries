@@ -27,8 +27,14 @@ public static class JsonHelpers
     /// <returns>
     /// <see langword="true"/> if parsing was successful, <see langword="false"/> otherwise.
     /// </returns>
-    public static bool TryParse(string json, out JsonNode? result)
+    public static bool TryParse(string? json, out JsonNode? result)
     {
+        if (string.IsNullOrEmpty(json))
+        {
+            result = null;
+            return false;
+        }
+
         try
         {
             result = JsonNode.Parse(json);

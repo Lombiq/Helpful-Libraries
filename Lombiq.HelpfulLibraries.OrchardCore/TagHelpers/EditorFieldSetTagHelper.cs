@@ -1,3 +1,4 @@
+using Lombiq.HelpfulLibraries.Common.Utilities;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -105,7 +106,7 @@ public class EditorFieldSetTagHelper : TagHelper
                 {
                     null => null,
                     bool value => value,
-                    _ => bool.TryParse(forExpression.Model.ToString(), out var parsedValue) ? parsedValue : null,
+                    _ => ConversionHelpers.ParseBool(forExpression.Model.ToString()),
                 },
                 attributes);
 

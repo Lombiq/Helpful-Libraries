@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text;
 using System.Xml;
@@ -42,7 +43,7 @@ public static class XmlHelper
     /// <see langword="true"/> if the deserialization was successful, <see langword="false"/> if the resulting value is
     /// not <typeparamref name="T"/> or if an exception was raised.
     /// </returns>
-    public static bool TryDeserialize<T>(string? xml, out T? result)
+    public static bool TryDeserialize<T>(string? xml, [NotNullWhen(true)] out T? result)
     {
         result = default;
 

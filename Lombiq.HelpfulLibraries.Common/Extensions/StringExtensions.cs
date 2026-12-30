@@ -96,7 +96,9 @@ public static class StringExtensions
     /// A shortcut for <c>string.Contains(string, StringComparison.InvariantCultureIgnoreCase)</c>. It also safely
     /// returns <see langword="false"/> if either parameters are <see langword="null"/>.
     /// </summary>
-    public static bool ContainsLoose(this string? text, string? toFind) =>
+    public static bool ContainsLoose(
+        [NotNullWhen(true)] this string? text,
+        [NotNullWhen(true)] string? toFind) =>
         text != null && toFind != null && text.Contains(toFind, StringComparison.InvariantCultureIgnoreCase);
 
     /// <summary>

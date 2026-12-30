@@ -71,7 +71,7 @@ public static class WorkflowManagerExtensions
     public static async Task<IList<WorkflowExecutionContext>> TriggerEventAndGetContextsAsync<T>(
         this IWorkflowManager workflowManager,
         IWorkflowTypeStore workflowTypeStore,
-        IDictionary<string, object> values)
+        IDictionary<string, object?> values)
         where T : IEvent
     {
         var name = typeof(T).Name;
